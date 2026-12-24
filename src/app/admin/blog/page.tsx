@@ -16,6 +16,7 @@ interface BlogPost {
     tags: string[];
     published: boolean;
     published_at?: string;
+    archive_month?: string;
     created_at: string;
     updated_at: string;
 }
@@ -264,6 +265,14 @@ export default function BlogPage() {
                                             placeholder="Ethereum, AI, Technical"
                                         />
                                     </div>
+                                </div>
+
+                                <div className="space-y-2">
+                                    <label className="text-sm font-bold text-gray-700 dark:text-gray-300">Archive month (optional)</label>
+                                    <input type="month" value={formData.archive_month || ""}
+                                        onChange={(e) => setFormData({ ...formData, archive_month: e.target.value })}
+                                        className="w-full px-4 py-2.5 rounded-xl border border-gray-200 dark:border-gray-700 bg-gray-50 dark:bg-gray-900 text-gray-900 dark:text-white" />
+                                    <p className="text-xs text-gray-500">Editorial archive placement only; actual publication date remains separate.</p>
                                 </div>
 
                                 <div className="space-y-2">

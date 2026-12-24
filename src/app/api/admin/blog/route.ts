@@ -3,6 +3,7 @@ import { getServerSession } from "next-auth";
 import { authOptions } from "@/lib/auth";
 import { readJSONFile, writeJSONFile } from "@/lib/storage";
 import { v4 as uuidv4 } from "uuid";
+import { isArchiveMonth } from "@/lib/blog-archive";
 
 interface BlogPost {
     id: string;
@@ -14,6 +15,7 @@ interface BlogPost {
     tags: string[];
     published: boolean;
     published_at?: string;
+    archive_month?: string;
     created_at: string;
     updated_at: string;
 }
@@ -36,9 +38,13 @@ export async function POST(request: NextRequest) {
         }
 
         const body = await request.json();
+        if (body.archive_month !== undefined && body.archive_month !== "" && !isArchiveMonth(body.archive_month)) {
+            return NextResponse.json({ error: "archive_month must be YYYY-MM" }, { status: 400 });
+        }
         const newPost: BlogPost = {
             id: uuidv4(),
             ...body,
+            archive_month: body.archive_month || undefined,
             slug: body.slug || body.title.toLowerCase().replace(/\s+/g, "-"),
             created_at: new Date().toISOString(),
             updated_at: new Date().toISOString(),
@@ -73,6 +79,10 @@ export async function PUT(request: NextRequest) {
 
         const body = await request.json();
         const { id, ...updates } = body;
+        if (updates.archive_month !== undefined && updates.archive_month !== "" && !isArchiveMonth(updates.archive_month)) {
+            return NextResponse.json({ error: "archive_month must be YYYY-MM" }, { status: 400 });
+        }
+        if (updates.archive_month === "") updates.archive_month = undefined;
 
         const data = await readJSONFile<{ posts: BlogPost[] }>("blog-posts.json");
         const index = data.posts.findIndex((p) => p.id === id);

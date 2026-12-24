@@ -1,0 +1,164 @@
+/* Article HTML comes from the authenticated blog editor. Keep rich-content
+   spacing here instead of assuming Tailwind Typography is installed. */
+.content {
+    width: 100%;
+    max-width: 74ch;
+    min-width: 0;
+    margin-inline: auto;
+    color: var(--color-text-primary);
+    font-size: clamp(1rem, .95rem + .35vw, 1.125rem);
+    line-height: 1.8;
+    overflow-wrap: anywhere;
+}
+.content > :first-child { margin-block-start: 0; }
+.content > :last-child { margin-block-end: 0; }
+
+.content h1, .content h2, .content h3,
+.content h4, .content h5, .content h6 {
+    margin-block: 2em .6em;
+    color: var(--color-text-primary);
+    font-weight: 750;
+    line-height: 1.25;
+    letter-spacing: -.025em;
+    scroll-margin-top: 6rem;
+}
+.content h1 { font-size: clamp(1.8rem, 1.4rem + 1.2vw, 2.5rem); }
+.content h2 { font-size: clamp(1.5rem, 1.25rem + .8vw, 2rem); }
+.content h3 { font-size: clamp(1.25rem, 1.1rem + .5vw, 1.5rem); }
+.content h4, .content h5, .content h6 { font-size: 1.125rem; }
+
+.content p, .content ul, .content ol, .content dl,
+.content blockquote, .content pre, .content figure, .content table {
+    margin-block: 1.2em;
+}
+.content p, .content li, .content dd { color: var(--color-text-secondary); }
+.content strong { color: var(--color-text-primary); font-weight: 700; }
+.content em { font-style: italic; }
+
+.content ul, .content ol { padding-inline-start: 1.5em; }
+.content ul { list-style: disc; }
+.content ol { list-style: decimal; }
+.content li + li { margin-block-start: .45em; }
+.content li > p { margin-block: .4em; }
+.content li > ul, .content li > ol { margin-block: .5em; }
+.content dt { font-weight: 700; }
+.content dd { margin-inline-start: 1.25em; }
+
+.content a {
+    color: var(--color-accent-primary);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    overflow-wrap: anywhere;
+}
+.content a:hover { text-decoration-thickness: 2px; }
+.content a:focus-visible {
+    outline: 2px solid var(--color-accent-primary);
+    outline-offset: 4px;
+    border-radius: 2px;
+}
+.content blockquote {
+    padding: .2em 0 .2em 1.2em;
+    border-inline-start: 3px solid var(--color-accent-primary);
+    color: var(--color-text-secondary);
+    font-style: italic;
+}
+.content blockquote > :first-child { margin-block-start: 0; }
+.content blockquote > :last-child { margin-block-end: 0; }
+.content hr {
+    margin-block: 2.5em;
+    border: 0;
+    border-block-start: 1px solid var(--color-border);
+}
+
+.content code, .content kbd {
+    border-radius: .25em;
+    padding: .12em .35em;
+    background: var(--color-bg-tertiary);
+    color: var(--color-text-primary);
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: .9em;
+    overflow-wrap: anywhere;
+}
+.content pre {
+    width: 100%;
+    max-width: 100%;
+    padding: 1rem 1.2rem;
+    overflow-x: auto;
+    border: 1px solid var(--color-border);
+    border-radius: .75rem;
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-family: ui-monospace, SFMono-Regular, Consolas, "Liberation Mono", monospace;
+    font-size: .875em;
+    line-height: 1.65;
+    white-space: pre;
+    overflow-wrap: normal;
+    word-break: normal;
+    tab-size: 4;
+}
+.content pre code {
+    display: block;
+    width: max-content;
+    min-width: 100%;
+    padding: 0;
+    border-radius: 0;
+    background: transparent;
+    color: inherit;
+    font-size: inherit;
+    white-space: inherit;
+    overflow-wrap: normal;
+    word-break: normal;
+}
+
+.content img {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 1.5em auto;
+    border-radius: .75rem;
+}
+.content figure { max-width: 100%; }
+.content figure img { margin-block: 0 .65em; }
+.content figcaption {
+    color: var(--color-text-secondary);
+    font-size: .875em;
+    line-height: 1.5;
+    text-align: center;
+}
+
+/* Tables stay semantic, but their own horizontal scroll contains wide cells
+   instead of expanding or clipping the entire article on small screens. */
+.content table {
+    display: block;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    border-collapse: collapse;
+    border-spacing: 0;
+    font-size: .9em;
+}
+.content table caption {
+    color: var(--color-text-secondary);
+    padding: .5em .75em;
+    font-weight: 600;
+    text-align: start;
+}
+.content th, .content td {
+    min-width: 8rem;
+    border: 1px solid var(--color-border);
+    padding: .65em .9em;
+    text-align: start;
+    vertical-align: top;
+    overflow-wrap: anywhere;
+}
+.content th {
+    background: var(--color-bg-secondary);
+    color: var(--color-text-primary);
+    font-weight: 700;
+}
+.content td { color: var(--color-text-secondary); }
+
+@media (max-width: 640px) {
+    .content pre { padding: .85rem; }
+    .content th, .content td { padding: .55em .7em; }
+}

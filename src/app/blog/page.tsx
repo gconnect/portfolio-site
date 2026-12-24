@@ -8,6 +8,7 @@ import { Calendar, Tag, ArrowRight, Loader2, FileText } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { formatArchiveMonth } from "@/lib/blog-archive";
 
 export default function BlogListingPage() {
     const { theme } = useTheme();
@@ -92,10 +93,13 @@ export default function BlogListingPage() {
                                     </div>
 
                                     <div className="p-6 flex flex-col h-full">
-                                        <div className="flex items-center gap-4 mb-4">
+                                        <div className="flex flex-wrap items-center gap-x-3 gap-y-1 mb-4">
                                             <span className="text-xs font-black text-[#2ea8ff] uppercase tracking-widest">
-                                                {new Date(post.published_at || post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
+                                                Published {new Date(post.published_at || post.created_at).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' })}
                                             </span>
+                                            {formatArchiveMonth(post.archive_month) && (
+                                                <span className="text-xs font-bold text-gray-500 uppercase tracking-wider">Archive: {formatArchiveMonth(post.archive_month)}</span>
+                                            )}
                                         </div>
 
                                         <h3 className={`text-xl font-bold mb-3 line-clamp-2 leading-tight group-hover:text-[#2ea8ff] transition-colors ${theme === "dark" ? "text-white" : "text-gray-900"
@@ -108,15 +112,15 @@ export default function BlogListingPage() {
                                             {post.excerpt}
                                         </p>
 
-                                        <div className="flex items-center justify-between mt-auto">
-                                            <div className="flex gap-2">
+                                        <div className="flex flex-wrap items-center justify-between gap-3 mt-auto">
+                                            <div className="flex flex-wrap min-w-0 gap-2">
                                                 {post.tags?.slice(0, 2).map((tag: string) => (
                                                     <span key={tag} className="text-[10px] font-bold text-gray-500 uppercase tracking-tighter bg-gray-200 dark:bg-gray-800 px-2 py-0.5 rounded">
                                                         #{tag}
                                                     </span>
                                                 ))}
                                             </div>
-                                            <span className="text-[#2ea8ff] flex items-center gap-1 text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity">
+                                            <span className="text-[#2ea8ff] flex items-center gap-1 text-sm font-bold">
                                                 Read More <ArrowRight size={14} />
                                             </span>
                                         </div>
