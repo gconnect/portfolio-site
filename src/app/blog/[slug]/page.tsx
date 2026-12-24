@@ -176,10 +176,10 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
 
                 {/* Article Footer */}
                 <footer className="pt-12 border-t border-gray-100 dark:border-gray-800 space-y-8">
-                    <div className="flex flex-wrap items-center justify-between gap-6">
-                        <div className="flex flex-wrap gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-6">
+                        <div className="flex min-w-0 max-w-full flex-wrap gap-2">
                             {post.tags?.map((tag: string) => (
-                                <span key={tag} className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-500 text-xs font-black uppercase tracking-widest rounded-xl">#{tag}</span>
+                                <span key={tag} className="max-w-full px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-500 text-xs font-black uppercase tracking-widest rounded-xl [overflow-wrap:anywhere]">#{tag}</span>
                             ))}
                         </div>
                         <div className="flex flex-wrap items-center gap-3">
