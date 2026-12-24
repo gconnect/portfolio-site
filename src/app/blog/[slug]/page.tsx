@@ -8,6 +8,8 @@ import { Calendar, ArrowLeft, Loader2, Share2, MessageCircle, Clock, User } from
 import { useTheme } from "@/context/ThemeContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import styles from "./article.module.css";
+import { formatArchiveMonth } from "@/lib/blog-archive";
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
     const { theme } = useTheme();
@@ -49,6 +51,8 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
         );
     }
 
+    const archiveMonth = formatArchiveMonth(post.archive_month);
+
     return (
         <div className={`min-h-screen transition-colors duration-300 ${theme === "dark" ? "bg-[#050505]" : "bg-white"
             }`}>
@@ -75,8 +79,13 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
                         </span>
                         <div className="flex items-center gap-2 text-gray-500 font-bold text-xs uppercase tracking-wider">
                             <Calendar size={14} className="text-[#2ea8ff]" />
-                            {new Date(post.published_at || post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+                            Published {new Date(post.published_at || post.created_at).toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
                         </div>
+                        {archiveMonth && (
+                            <span className="text-gray-500 font-bold text-xs uppercase tracking-wider">
+                                Archive: {archiveMonth}
+                            </span>
+                        )}
                     </div>
 
                     <h1 className={`text-4xl sm:text-6xl font-black leading-tight ${theme === "dark" ? "text-white" : "text-gray-900"
@@ -121,20 +130,14 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
 
                 {/* Article Content */}
                 <article
-                    className={`prose prose-lg sm:prose-xl dark:prose-invert max-w-none 
-            prose-headings:text-gray-900 dark:prose-headings:text-white 
-            prose-headings:font-black prose-p:leading-relaxed prose-p:text-gray-600 
-            dark:prose-p:text-gray-300 prose-a:text-[#2ea8ff] prose-img:rounded-3xl 
-            prose-code:text-[#2ea8ff] prose-code:bg-gray-100 dark:prose-code:bg-gray-900 
-            prose-code:px-1.5 prose-code:rounded-md prose-code:before:content-none 
-            prose-code:after:content-none mb-24`}
+                    className={`${styles.content} mb-24`}
                     dangerouslySetInnerHTML={{ __html: post.content }}
                 />
 
                 {/* Article Footer */}
                 <footer className="pt-12 border-t border-gray-100 dark:border-gray-800 space-y-8">
                     <div className="flex flex-wrap items-center justify-between gap-6">
-                        <div className="flex gap-2">
+                        <div className="flex flex-wrap gap-2">
                             {post.tags?.map((tag: string) => (
                                 <span key={tag} className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-500 text-xs font-black uppercase tracking-widest rounded-xl">#{tag}</span>
                             ))}
