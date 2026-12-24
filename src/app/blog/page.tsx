@@ -77,12 +77,13 @@ export default function BlogListingPage() {
                                     }`}
                             >
                                 <Link href={`/blog/${post.slug || post.id}`} className="block">
-                                    <div className="relative h-56 w-full overflow-hidden">
+                                    <div className="relative aspect-video w-full overflow-hidden bg-gray-100 dark:bg-gray-800">
                                         {post.featured_image_url ? (
                                             <Image
                                                 src={post.featured_image_url}
                                                 fill
-                                                className="object-cover transition-transform duration-500 group-hover:scale-110"
+                                                sizes="(max-width: 767px) calc(100vw - 2rem), (max-width: 1023px) calc((100vw - 5rem) / 2), 352px"
+                                                className="object-contain"
                                                 alt={post.title}
                                             />
                                         ) : (

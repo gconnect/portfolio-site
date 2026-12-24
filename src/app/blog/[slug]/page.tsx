@@ -4,34 +4,62 @@ import { useEffect, useState, use } from "react";
 import { motion } from "framer-motion";
 import Link from "next/link";
 import Image from "next/image";
-import { Calendar, ArrowLeft, Loader2, Share2, MessageCircle, Clock, User } from "lucide-react";
+import { Calendar, ArrowLeft, ArrowRight, Loader2, Share2, User } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import styles from "./article.module.css";
 import { formatArchiveMonth } from "@/lib/blog-archive";
+import { articleHref, getArticleNeighbors, shareArticle, type ShareResult } from "@/lib/blog-reading";
+
+type BlogPost = {
+    id: string;
+    slug?: string | null;
+    title: string;
+    excerpt: string;
+    content: string;
+    featured_image_url?: string | null;
+    published_at?: string;
+    created_at: string;
+    archive_month?: string | null;
+    tags?: string[];
+};
 
 export default function BlogPostPage({ params }: { params: Promise<{ slug: string }> }) {
     const { theme } = useTheme();
     const { slug } = use(params);
-    const [post, setPost] = useState<any>(null);
+    const [posts, setPosts] = useState<BlogPost[]>([]);
     const [loading, setLoading] = useState(true);
+    const [loadError, setLoadError] = useState(false);
+    const [shareState, setShareState] = useState<{
+        slug: string;
+        status: ShareResult | "pending";
+        url: string;
+    } | null>(null);
+    const { post, previous, next } = getArticleNeighbors(posts, slug);
+    const shareStatus = shareState?.slug === slug ? shareState.status : null;
 
     useEffect(() => {
-        async function fetchPost() {
+        const controller = new AbortController();
+        async function fetchPosts() {
             try {
-                const response = await fetch("/api/public/blog");
-                const posts = await response.json();
-                const found = posts.find((p: any) => p.slug === slug || p.id === slug);
-                setPost(found);
+                const response = await fetch("/api/public/blog", { signal: controller.signal });
+                if (!response.ok) throw new Error("Failed to load published articles");
+                const data: unknown = await response.json();
+                if (!Array.isArray(data)) throw new Error("Unexpected blog response");
+                if (!controller.signal.aborted) setPosts(data as BlogPost[]);
             } catch (error) {
-                console.error("Failed to fetch blog post:", error);
+                if (!controller.signal.aborted) {
+                    console.error("Failed to fetch blog posts:", error);
+                    setLoadError(true);
+                }
             } finally {
-                setLoading(false);
+                if (!controller.signal.aborted) setLoading(false);
             }
         }
-        fetchPost();
-    }, [slug]);
+        fetchPosts();
+        return () => controller.abort();
+    }, []);
 
     if (loading) {
         return (
@@ -44,14 +72,24 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
     if (!post) {
         return (
             <div className={`min-h-screen flex flex-col items-center justify-center p-4 text-center ${theme === 'dark' ? 'bg-[#050505]' : 'bg-white'}`}>
-                <h1 className={`text-4xl font-black mb-4 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Post Not Found</h1>
-                <p className="text-gray-500 mb-8">The article you're looking for doesn't exist or has been removed.</p>
+                <h1 className={`text-4xl font-black mb-4 ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>{loadError ? "Article unavailable" : "Post Not Found"}</h1>
+                <p className="text-gray-500 mb-8">{loadError ? "The article could not be loaded. Please try again later." : "The article you’re looking for doesn’t exist or has been removed."}</p>
                 <Link href="/blog" className="px-8 py-3 bg-[#2ea8ff] text-black font-bold rounded-full">Back to Blog</Link>
             </div>
         );
     }
 
     const archiveMonth = formatArchiveMonth(post.archive_month);
+
+    async function handleShare() {
+        if (!post || shareStatus === "pending") return;
+        const url = new URL(articleHref(post), window.location.origin).href;
+        setShareState({ slug, status: "pending", url });
+        const status = await shareArticle(window.navigator, { title: post.title, url });
+        setShareState(current => current?.slug === slug && current.status === "pending"
+            ? { slug, status, url }
+            : current);
+    }
 
     return (
         <div className={`min-h-screen transition-colors duration-300 ${theme === "dark" ? "bg-[#050505]" : "bg-white"
@@ -116,12 +154,14 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
                     <motion.div
                         initial={{ opacity: 0, y: 30 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="mb-16 relative h-[300px] sm:h-[500px] w-full rounded-3xl overflow-hidden shadow-2xl"
+                        className="mb-16 w-full rounded-3xl overflow-hidden shadow-2xl"
                     >
                         <Image
                             src={post.featured_image_url}
-                            fill
-                            className="object-cover"
+                            width={1440}
+                            height={810}
+                            sizes="(max-width: 640px) calc(100vw - 2rem), (max-width: 896px) calc(100vw - 3rem), 848px"
+                            className="block h-auto w-full object-contain"
                             alt={post.title}
                             priority
                         />
@@ -136,18 +176,69 @@ export default function BlogPostPage({ params }: { params: Promise<{ slug: strin
 
                 {/* Article Footer */}
                 <footer className="pt-12 border-t border-gray-100 dark:border-gray-800 space-y-8">
-                    <div className="flex flex-wrap items-center justify-between gap-6">
-                        <div className="flex flex-wrap gap-2">
+                    <div className="flex min-w-0 flex-wrap items-center justify-between gap-6">
+                        <div className="flex min-w-0 max-w-full flex-wrap gap-2">
                             {post.tags?.map((tag: string) => (
-                                <span key={tag} className="px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-500 text-xs font-black uppercase tracking-widest rounded-xl">#{tag}</span>
+                                <span key={tag} className="max-w-full px-4 py-2 bg-gray-100 dark:bg-gray-800 text-gray-500 text-xs font-black uppercase tracking-widest rounded-xl [overflow-wrap:anywhere]">#{tag}</span>
                             ))}
                         </div>
-                        <div className="flex items-center gap-4">
-                            <button className={`p-3 rounded-full border transition-colors ${theme === 'dark' ? 'border-gray-800 hover:bg-gray-800 text-white' : 'border-gray-200 hover:bg-gray-100 text-gray-900'}`}>
-                                <Share2 size={20} />
+                        <div className="flex flex-wrap items-center gap-3">
+                            <button
+                                type="button"
+                                onClick={handleShare}
+                                disabled={shareStatus === "pending"}
+                                aria-label="Share article"
+                                className={`inline-flex items-center gap-2 px-4 py-3 rounded-full border font-bold transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ea8ff] disabled:opacity-60 ${theme === 'dark' ? 'border-gray-800 hover:bg-gray-800 text-white' : 'border-gray-200 hover:bg-gray-100 text-gray-900'}`}
+                            >
+                                <Share2 size={20} aria-hidden="true" />
+                                Share
                             </button>
+                            <span role="status" aria-live="polite" className="text-sm text-gray-500">
+                                {shareStatus === "shared" && "Shared."}
+                                {shareStatus === "copied" && "Link copied."}
+                                {shareStatus === "manual" && "Copy this link manually."}
+                                {shareStatus === "pending" && "Opening share options…"}
+                            </span>
                         </div>
+                        {shareStatus === "manual" && shareState && (
+                            <input
+                                className="block w-full min-w-0 rounded-xl border border-gray-300 dark:border-gray-700 bg-transparent px-3 py-2 text-sm"
+                                aria-label="Article link to copy"
+                                value={shareState.url}
+                                readOnly
+                                onFocus={event => event.currentTarget.select()}
+                            />
+                        )}
                     </div>
+
+                    {(previous || next) && (
+                        <nav aria-label="Article navigation" className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+                            {previous && (
+                                <Link
+                                    href={articleHref(previous)}
+                                    className={`group min-w-0 flex flex-col gap-2 rounded-2xl border p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ea8ff] ${theme === 'dark' ? 'border-gray-800 hover:bg-gray-800 text-white' : 'border-gray-200 hover:bg-gray-50 text-gray-900'}`}
+                                >
+                                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#2ea8ff]">
+                                        <ArrowLeft size={16} aria-hidden="true" />
+                                        Previous article
+                                    </span>
+                                    <span className="break-words font-bold leading-snug">{previous.title}</span>
+                                </Link>
+                            )}
+                            {next && (
+                                <Link
+                                    href={articleHref(next)}
+                                    className={`group min-w-0 flex flex-col gap-2 rounded-2xl border p-5 transition-colors focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#2ea8ff] sm:col-start-2 ${theme === 'dark' ? 'border-gray-800 hover:bg-gray-800 text-white' : 'border-gray-200 hover:bg-gray-50 text-gray-900'}`}
+                                >
+                                    <span className="inline-flex items-center gap-2 text-sm font-bold text-[#2ea8ff]">
+                                        Next article
+                                        <ArrowRight size={16} aria-hidden="true" />
+                                    </span>
+                                    <span className="break-words font-bold leading-snug">{next.title}</span>
+                                </Link>
+                            )}
+                        </nav>
+                    )}
 
                     <div className={`p-8 rounded-3xl text-center space-y-4 ${theme === 'dark' ? 'bg-[#141414]' : 'bg-gray-50'}`}>
                         <h3 className={`text-2xl font-black ${theme === 'dark' ? 'text-white' : 'text-gray-900'}`}>Enjoyed the article?</h3>
