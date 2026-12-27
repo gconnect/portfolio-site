@@ -23,6 +23,8 @@ const typeConfig = {
   Contributor: { color: "#00f56b", icon: Video },
   Participant: { color: "#f5bc00", icon: Users },
   Organizer: { color: "#fa3d8c", icon: Award },
+  Judge: { color: "#00d4ff", icon: Award },
+  "Venue Host": { color: "#907aea", icon: Users },
   Facilitator: { color: "#00d4ff", icon: Users },
   Coach: { color: "#ff6b6b", icon: Users },
   "Keynote Speaker": { color: "#2ea8ff", icon: Mic },
@@ -56,7 +58,7 @@ export function Speaking() {
     const years = [...new Set(events.map((e) => e.year))];
     const countries = [
       ...new Set(
-        events.map((e) => {
+        events.filter((e) => e.location !== "Virtual").map((e) => {
           const parts = e.location.split(", ");
           return parts[parts.length - 1];
         })
