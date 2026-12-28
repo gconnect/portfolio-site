@@ -240,6 +240,18 @@ export const eb1Achievements = {
 
   judgingExperience: [
     {
+      role: "SARSEF 2026, Virtual Exhibit Judge",
+      organization: "SARSEF Regional Science and Engineering Fair",
+      description: "Judged virtual science and engineering exhibits in the Energy and Change category; completed 10 volunteer hours.",
+      url: "",
+    },
+    {
+      role: "Technovation Girls 2026, Volunteer Judge",
+      organization: "Technovation Girls",
+      description: "Served as a virtual judge for the 2025–2026 Technovation Girls programme.",
+      url: "",
+    },
+    {
       role: "GDG Eket 2023, Hackathon Judge/Mentor",
       organization: "GDG Eket",
       description: "Evaluated and mentored participants at DevFest Eket 2023 Hackathon",
