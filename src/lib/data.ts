@@ -93,7 +93,7 @@ export const selectedEngineeringProjects: SelectedEngineeringProject[] = [
     description: "Contributed to TechDuce Africa’s customer relationship management product, working on backend services, sales pipelines and customer operations workflows.",
     role: "Backend engineering",
     relationship: "Client/team contribution",
-    url: "https://invest.techduce.africa/ecosystem/ducecrm",
+    url: "https://app.ducecrm.com",
     technologies: ["NestJS", "PostgreSQL", "Redis", "GraphQL"],
     category: "Business software",
     year: "2026",
