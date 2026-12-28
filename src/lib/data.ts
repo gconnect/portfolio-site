@@ -32,71 +32,71 @@ export const founderProjects = [
   },
 ];
 
-// EXPERIMENTAL PROJECTS & PORTFOLIO WORKS
-export const experimentalProjects = [
+// SELECTED ENGINEERING PROJECTS — independent work and contributions to client/team products
+type SelectedEngineeringProject = {
+  name: string;
+  description: string;
+  role: string;
+  relationship: "Independent project" | "Client/team contribution";
+  github?: string;
+  demo?: string;
+  url?: string;
+  technologies: string[];
+  category: string;
+  year: string;
+};
+
+export const selectedEngineeringProjects: SelectedEngineeringProject[] = [
   {
     name: "CartDevKit",
     description: "A comprehensive developer toolkit for building decentralized applications on Cartesi blockchain. Includes CLI tools, templates, and documentation for rapid dApp development.",
+    role: "Developer tooling & documentation",
+    relationship: "Independent project",
     github: "https://github.com/gconnect/cartdev-kit",
     demo: "https://africlab.gitbook.io/cartdevkit/",
-    image: "/images/projects/cartdevkit.png",
     technologies: ["TypeScript", "Cartesi", "Docker", "CLI"],
     category: "Blockchain",
     year: "2024",
   },
   {
-    name: "E-Commerce Java Backend",
-    description: "A robust e-commerce backend API built with Java Spring Boot featuring product management, user authentication, order processing, and payment integration.",
-    github: "https://github.com/gconnect/eccomerce-java-backend",
-    image: "/images/projects/ecommerce-java.png",
-    technologies: ["Java", "Spring Boot", "PostgreSQL", "REST API"],
-    category: "Backend",
-    year: "2025",
+    name: "RubiMedik",
+    description: "Contributed to a digital healthcare platform connecting patients, healthcare providers and blood donors, with mobile and backend workflows for healthcare access.",
+    role: "Full-stack & mobile engineering",
+    relationship: "Client/team contribution",
+    url: "https://rubimedik.com/",
+    technologies: ["React Native", "TypeScript", "NestJS", "PostgreSQL"],
+    category: "Healthcare",
+    year: "2026",
   },
   {
-    name: "Escrow Backend",
-    description: "A secure escrow service backend built with NestJS, implementing trustless transactions with smart contract integration for secure payment handling.",
-    github: "https://github.com/gconnect/Escrow-Backend",
-    image: "/images/projects/escrow-backend.png",
-    technologies: ["NestJS", "TypeScript", "PostgreSQL", "Web3"],
-    category: "Backend",
-    year: "2025",
+    name: "Keluma",
+    description: "Contributed to a school management platform supporting school administration, attendance, assignments and communication between teachers, students and parents.",
+    role: "Full-stack engineering",
+    relationship: "Client/team contribution",
+    url: "https://portal.africinnovate.com/",
+    technologies: ["React", "TypeScript", "Node.js", "Progressive Web App"],
+    category: "Education",
+    year: "2026",
   },
   {
-    name: "Tipping Dapp",
-    description: "A decentralized tipping application allowing users to send cryptocurrency tips to content creators and service providers with minimal fees.",
-    github: "https://github.com/gconnect/Tipping-Dapp",
-    image: "/images/projects/tipping-dapp.png",
-    technologies: ["Solidity", "React", "Ethers.js", "Hardhat", "Cartesi", "Ethereum"],
-    category: "Blockchain",
-    year: "2024",
+    name: "Platoon",
+    description: "Contributed to a workforce financial operations platform, with engineering work across payroll processing, payment workflows and statutory deductions.",
+    role: "Backend engineering",
+    relationship: "Client/team contribution",
+    url: "https://www.platoonco.com/",
+    technologies: ["Backend engineering", "Payroll", "Payment integration"],
+    category: "Fintech",
+    year: "2026",
   },
   {
-    name: "BlockBallot",
-    description: "A transparent and tamper-proof blockchain-based voting system ensuring election integrity through decentralized consensus and cryptographic verification.",
-    github: "https://github.com/gconnect/blockballot",
-    image: "/images/projects/blockballot.png",
-    technologies: ["Solidity", "React", "IPFS", "Algorand"],
-    category: "Blockchain",
-    year: "2022",
-  },
-  {
-    name: "Carbon-Xchange",
-    description: "A carbon credit trading platform enabling businesses to offset their carbon footprint through blockchain-verified carbon credits marketplace.",
-    github: "https://github.com/gconnect/Carbon-Xchange",
-    image: "/images/projects/carbon-xchange.png",
-    technologies: ["Solidity", "Next.js", "The Graph", "Celo"],
-    category: "Blockchain",
-    year: "2023",
-  },
-  {
-    name: "Telimed-Polygon",
-    description: "A telemedicine platform built on Polygon blockchain enabling secure, private, and decentralized healthcare consultations with medical professionals.",
-    github: "https://github.com/gconnect/Telimed-Polygon",
-    image: "/images/projects/telimed.png",
-    technologies: ["Solidity", "React", "Polygon", "IPFS"],
-    category: "Blockchain",
-    year: "2022",
+    name: "DuceCRM",
+    description: "Contributed to TechDuce Africa’s customer relationship management product, working on backend services, sales pipelines and customer operations workflows.",
+    role: "Backend engineering",
+    relationship: "Client/team contribution",
+    url: "https://invest.techduce.africa/ecosystem/ducecrm",
+    technologies: ["NestJS", "PostgreSQL", "Redis", "GraphQL"],
+    category: "Business software",
+    year: "2026",
   },
 ];
 

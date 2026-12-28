@@ -26,19 +26,22 @@ import {
   Play,
   Calendar,
   Rocket,
-  Beaker,
+  HeartPulse,
+  GraduationCap,
+  Wallet,
+  BriefcaseBusiness,
   FolderGit2,
   MessageSquare,
 } from "lucide-react";
 import { useTheme } from "@/context/ThemeContext";
-import { openSourceContributions, founderProjects, experimentalProjects } from "@/lib/data";
+import { openSourceContributions, founderProjects, selectedEngineeringProjects } from "@/lib/data";
 import { BackToTop } from "@/components/layout/BackToTop";
 
 // Section navigation config
 const workSections = [
   { id: "work-hero", label: "Overview", color: "#2ea8ff", icon: Rocket },
   { id: "founder-projects", label: "Founder Projects", color: "#fa3d8c", icon: Sparkles },
-  { id: "experimental-projects", label: "Experiments", color: "#907aea", icon: Beaker },
+  { id: "experimental-projects", label: "Selected Projects", color: "#2ea8ff", icon: Layers },
   { id: "open-source", label: "Open Source", color: "#00f56b", icon: FolderGit2 },
   { id: "work-cta", label: "Connect", color: "#f5bc00", icon: MessageSquare },
 ];
@@ -204,9 +207,9 @@ export default function WorkPage() {
 
   const stats = useMemo(() => {
     return {
-      totalProjects: openSourceContributions.length + experimentalProjects.length,
+      totalProjects: founderProjects.length + openSourceContributions.length + selectedEngineeringProjects.length,
       organizations: [...new Set(openSourceContributions.map((c) => c.organization))].length,
-      experiments: experimentalProjects.length,
+      selectedProjects: selectedEngineeringProjects.length,
       highlighted: openSourceContributions.filter((c) => c.highlight).length,
     };
   }, []);
@@ -338,9 +341,9 @@ export default function WorkPage() {
             className="grid grid-cols-2 md:grid-cols-4 gap-4 mb-16"
           >
             {[
-              { label: "Total Projects", value: stats.totalProjects, icon: Code2, color: "#00f56b" },
+              { label: "Projects & Contributions", value: stats.totalProjects, icon: Code2, color: "#00f56b" },
               { label: "Organizations", value: stats.organizations, icon: Globe, color: "#2ea8ff" },
-              { label: "Experiments", value: stats.experiments, icon: Layers, color: "#907aea" },
+              { label: "Selected Projects", value: stats.selectedProjects, icon: Layers, color: "#907aea" },
               { label: "Featured", value: stats.highlighted, icon: Star, color: "#f5bc00" },
             ].map((stat, index) => (
               <motion.div
@@ -454,7 +457,7 @@ export default function WorkPage() {
         </div>
       </section>
 
-      {/* Experimental Projects Section */}
+      {/* Selected Engineering Projects Section */}
       <section
         id="experimental-projects"
         className={`py-20 px-6 ${
@@ -478,24 +481,26 @@ export default function WorkPage() {
                   theme === "dark" ? "text-white" : "text-gray-900"
                 }`}
               >
-                Experimental Projects
+                Selected Engineering Projects
               </h2>
             </div>
             <p className={theme === "dark" ? "text-gray-400" : "text-gray-600"}>
-              Showcasing expertise in NestJS, Java Spring Boot, and Blockchain technologies
+              Independent work alongside client and team projects I’ve contributed to. Client and team products belong to their respective owners.
             </p>
           </motion.div>
 
           {/* Projects Grid */}
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-            {experimentalProjects.map((project, index) => {
+            {selectedEngineeringProjects.map((project, index) => {
               const isHovered = hoveredProject === `exp-${project.name}`;
-              const categoryColors: Record<string, string> = {
-                Blockchain: "#00f56b",
-                Backend: "#2ea8ff",
-                Frontend: "#907aea",
+              const projectCategories: Record<string, { color: string; icon: typeof Code2 }> = {
+                Blockchain: { color: "#00f56b", icon: Cpu },
+                Healthcare: { color: "#fa3d8c", icon: HeartPulse },
+                Education: { color: "#907aea", icon: GraduationCap },
+                Fintech: { color: "#f5bc00", icon: Wallet },
+                "Business software": { color: "#2ea8ff", icon: BriefcaseBusiness },
               };
-              const color = categoryColors[project.category] || "#2ea8ff";
+              const { color, icon: ProjectIcon } = projectCategories[project.category] || { color: "#2ea8ff", icon: Database };
 
               return (
                 <motion.div
@@ -537,26 +542,13 @@ export default function WorkPage() {
                       transition={{ duration: 0.3 }}
                       className="absolute inset-0 z-10 flex items-center justify-center"
                     >
-                      <div className="flex gap-3">
-                        {project.category === "Blockchain" && (
-                          <motion.div
-                            animate={{ rotate: isHovered ? 360 : 0 }}
-                            transition={{ duration: 2, ease: "linear" }}
-                            className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center"
-                          >
-                            <Cpu size={32} style={{ color }} />
-                          </motion.div>
-                        )}
-                        {project.category === "Backend" && (
-                          <motion.div
-                            animate={{ scale: isHovered ? 1.1 : 1 }}
-                            transition={{ duration: 0.3 }}
-                            className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center"
-                          >
-                            <Database size={32} style={{ color }} />
-                          </motion.div>
-                        )}
-                      </div>
+                      <motion.div
+                        animate={{ rotate: isHovered && project.category === "Blockchain" ? 360 : 0, scale: isHovered ? 1.1 : 1 }}
+                        transition={{ duration: project.category === "Blockchain" ? 2 : 0.3 }}
+                        className="w-16 h-16 rounded-2xl bg-white/10 backdrop-blur-sm flex items-center justify-center"
+                      >
+                        <ProjectIcon size={32} style={{ color }} />
+                      </motion.div>
                     </motion.div>
 
                     {/* Year Badge */}
@@ -589,6 +581,9 @@ export default function WorkPage() {
 
                   {/* Content */}
                   <div className="p-6">
+                    <span className={`inline-flex mb-3 text-xs font-medium px-2.5 py-1 rounded-full ${theme === "dark" ? "bg-white/10 text-gray-300" : "bg-gray-100 text-gray-700"}`}>
+                      {project.relationship}
+                    </span>
                     <h3
                       className={`text-lg font-semibold mb-2 transition-colors ${
                         theme === "dark"
@@ -600,11 +595,14 @@ export default function WorkPage() {
                     </h3>
 
                     <p
-                      className={`text-sm mb-4 line-clamp-2 ${
+                      className={`text-sm mb-3 ${
                         theme === "dark" ? "text-gray-400" : "text-gray-600"
                       }`}
                     >
                       {project.description}
+                    </p>
+                    <p className={`text-sm font-medium mb-4 ${theme === "dark" ? "text-gray-200" : "text-gray-800"}`}>
+                      My contribution: {project.role}
                     </p>
 
                     {/* Technologies */}
@@ -625,7 +623,7 @@ export default function WorkPage() {
 
                     {/* Actions */}
                     <div className={`flex items-center gap-3 pt-4 border-t ${theme === "dark" ? "border-white/5" : "border-gray-100"}`}>
-                      <a
+                      {project.github && <a
                         href={project.github}
                         target="_blank"
                         rel="noopener noreferrer"
@@ -637,7 +635,18 @@ export default function WorkPage() {
                       >
                         <Github size={16} />
                         Source
-                      </a>
+                      </a>}
+                      {project.url && (
+                        <a
+                          href={project.url}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className={`flex items-center gap-2 text-sm font-medium transition-colors ${theme === "dark" ? "text-gray-300 hover:text-white" : "text-gray-700 hover:text-gray-900"}`}
+                        >
+                          <ExternalLink size={16} />
+                          Product website
+                        </a>
+                      )}
                       {project.demo && (
                         <a
                           href={project.demo}
