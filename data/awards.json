@@ -190,20 +190,30 @@
             "title": "SARSEF 2026, Virtual Exhibit Judge",
             "year": "2026",
             "significance": "SARSEF Regional Science and Engineering Fair, virtual exhibit judge in Energy and Change; 10 volunteer hours.",
-            "evidence": [],
+            "evidence": [
+                {
+                    "photo": "/images/awards/sarsef-2026-judging-certificate.png",
+                    "link": "/images/awards/sarsef-2026-judging-certificate.png"
+                }
+            ],
             "status": "published",
             "created_at": "2026-12-28T14:06:00Z",
-            "updated_at": "2026-12-28T14:06:00Z"
+            "updated_at": "2026-12-28T14:57:19Z"
         },
         {
             "id": "legacy-judge-technovation-2026",
-            "title": "Technovation Girls 2026, Volunteer Judge",
+            "title": "Technovation Girls 2026, Gold Judge",
             "year": "2026",
-            "significance": "Virtual judge for the 2025–2026 Technovation Girls programme.",
-            "evidence": [],
+            "significance": "Awarded Gold Judge recognition for personalized, actionable feedback on 11+ technology projects in the 2026 programme.",
+            "evidence": [
+                {
+                    "photo": "/images/awards/technovation-girls-2026-gold-judge.png",
+                    "link": "/images/awards/technovation-girls-2026-gold-judge.png"
+                }
+            ],
             "status": "published",
             "created_at": "2026-12-28T14:06:00Z",
-            "updated_at": "2026-12-28T14:06:00Z"
+            "updated_at": "2026-12-28T14:57:19Z"
         },
         {
             "id": "legacy-judge-1",
